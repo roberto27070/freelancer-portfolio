@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rivera — Freelancer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a22;
+      --border: #2a2a38;
+      --accent: #7c5cfc;
+      --accent-light: #a48bfd;
+      --text: #e8e8f0;
+      --muted: #888898;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6%;
+      background: rgba(15, 15, 19, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover { background: var(--accent-light); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 6% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124, 92, 252, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(124, 92, 252, 0.15);
+      border: 1px solid rgba(124, 92, 252, 0.3);
+      color: var(--accent-light);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: #4cff91;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--accent-light); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-light);
+    }
+
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+
+    /* SECTIONS */
+    section { padding: 6rem 6%; }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 3rem;
+    }
+
+    /* SERVICES */
+    #services { background: var(--surface); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* PORTFOLIO */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #1a1a3e, #2d1b69); }
+    .thumb-2 { background: linear-gradient(135deg, #0d2137, #0a4a6e); }
+    .thumb-3 { background: linear-gradient(135deg, #1a2e1a, #0f5132); }
+
+    .project-info { padding: 1.4rem; }
+
+    .project-info h3 { margin-bottom: 0.4rem; }
+
+    .project-info p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .tag {
+      background: rgba(124, 92, 252, 0.15);
+      color: var(--accent-light);
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--surface); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .stars { color: #fbbf24; margin-bottom: 1rem; font-size: 0.9rem; }
+
+    .testimonial-card blockquote {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .reviewer { display: flex; align-items: center; gap: 0.8rem; }
+
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .av1 { background: linear-gradient(135deg, #7c5cfc, #a48bfd); }
+    .av2 { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+    .av3 { background: linear-gradient(135deg, #10b981, #34d399); }
+
+    .reviewer-info strong { display: block; font-size: 0.9rem; }
+    .reviewer-info span { font-size: 0.8rem; color: var(--muted); }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+
+    .contact-card {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+
+    input, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea { resize: vertical; min-height: 130px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 6%;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p { color: var(--muted); font-size: 0.85rem; }
+
+    .social-links { display: flex; gap: 1rem; }
+
+    .social-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover { color: var(--accent-light); }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: #1a3a2a;
+      border: 1px solid #22c55e;
+      color: #4ade80;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="logo">Alex Rivera</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="badge">Available for projects</div>
+      <h1>I design &amp; build<br /><span>digital experiences</span></h1>
+      <p class="hero-sub">
+        Freelance web designer and developer helping startups and businesses
+        create clean, fast, and conversion-focused websites.
+      </p>
+      <div class="btn-group">
+        <a href="#portfolio" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num">5yr</div>
+          <div class="stat-label">Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-label">What I Do</div>
+    <div class="section-title">Services</div>
+    <p class="section-desc">Everything you need to get your product online and looking great.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>UI / UX Design</h3>
+        <p>Clean, intuitive interfaces designed with your users in mind. Figma prototypes included.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Performant, accessible websites and web apps built with modern technologies.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Pixel-perfect on every screen — desktop, tablet, and mobile.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Performance Optimization</h3>
+        <p>Speed audits, Core Web Vitals fixes, and load time improvements.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>E-Commerce</h3>
+        <p>Shopify and custom store setups that convert visitors into customers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Maintenance &amp; Support</h3>
+        <p>Ongoing updates, bug fixes, and technical support for your site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-label">Recent Work</div>
+    <div class="section-title">Portfolio</div>
+    <p class="section-desc">A selection of projects I've worked on recently.</p>
+    <div class="portfolio-grid">
+      <div class="project-card">
+        <div class="project-thumb thumb-1">🛍️</div>
+        <div class="project-info">
+          <h3>Lumina Store</h3>
+          <p>E-commerce redesign that boosted conversions by 34% in the first month.</p>
+          <div class="tags">
+            <span class="tag">Shopify</span>
+            <span class="tag">UI Design</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-2">📊</div>
+        <div class="project-info">
+          <h3>Metric Dashboard</h3>
+          <p>SaaS analytics dashboard with real-time charts and team collaboration features.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Charts</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-3">🌱</div>
+        <div class="project-info">
+          <h3>GreenPath</h3>
+          <p>Marketing site for a sustainability startup with rich animations and CMS integration.</p>
+          <div class="tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Sanity CMS</span>
+            <span class="tag">Framer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-label">Kind Words</div>
+    <div class="section-title">Client Reviews</div>
+    <p class="section-desc">What people say about working with me.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Alex delivered a stunning website on time and on budget. The attention to detail was exceptional — our customers have been complimenting the new design constantly."</blockquote>
+        <div class="reviewer">
+          <div class="avatar av1">JM</div>
+          <div class="reviewer-info">
+            <strong>James Moreno</strong>
+            <span>CEO, Lumina Co.</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Working with Alex was a breeze. Great communicator, super fast turnaround, and the end product was exactly what we envisioned. Highly recommended!"</blockquote>
+        <div class="reviewer">
+          <div class="avatar av2">SK</div>
+          <div class="reviewer-info">
+            <strong>Sara Kim</strong>
+            <span>Product Lead, Metric</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Our new site loads in under a second and looks incredible on every device. Alex's technical knowledge and design sense is a rare combination."</blockquote>
+        <div class="reviewer">
+          <div class="avatar av3">TW</div>
+          <div class="reviewer-info">
+            <strong>Tom Walsh</strong>
+            <span>Founder, GreenPath</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Let's Talk</div>
+    <div class="section-title">Start a Project</div>
+    <div class="contact-card">
+      <p>Have a project in mind? Send me a message and I'll get back to you within 24 hours.</p>
+      <form id="contactForm">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+        </div>
+        <input type="text" placeholder="Project Type (e.g. Website, Dashboard)" />
+        <textarea placeholder="Tell me about your project..."></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Alex Rivera. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#">Twitter</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+      <a href="#">Dribbble</a>
+    </div>
+  </footer>
+
+  <div id="toast">Message sent! I'll be in touch soon. ✓</div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      this.reset();
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    });
+  </script>
+
+</body>
+</html>
